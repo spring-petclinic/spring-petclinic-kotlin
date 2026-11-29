@@ -7,14 +7,14 @@ This is a [Kotlin](https://kotlinlang.org/) version of the [spring-petclinic][] 
 ## Technologies used
 
 * Language: Kotlin
-* Core framework: Spring Boot 3 with Spring Framework 6 Kotlin support
+* Core framework: Spring Boot 4 with Spring Framework 7 Kotlin support
 * Server: Apache Tomcat
 * Web framework: Spring MVC
 * Templates: Thymeleaf and Bootstrap 5
 * Persistence : Spring Data JPA
 * Databases: H2 and MySQL both supported
 * Build: Gradle Script with the Kotlin DSL
-* Testing: Junit 5, Mockito and AssertJ
+* Testing: JUnit 5, MockK and AssertJ
 
 ## Running petclinic locally
 

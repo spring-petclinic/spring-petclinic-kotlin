@@ -18,17 +18,17 @@ This project is maintained under the [spring-petclinic](https://github.com/sprin
 
 | Category | Technology |
 |---|---|
-| **Language** | Kotlin 2.3.20 |
-| **Framework** | Spring Boot 4.0.4 (Spring Framework 6) |
-| **Build Tool** | Gradle 8+ with Kotlin DSL (`build.gradle.kts`) |
+| **Language** | Kotlin 2 |
+| **Framework** | Spring Boot 4 (Spring Framework 7) |
+| **Build Tool** | Gradle 9+ with Kotlin DSL (`build.gradle.kts`) |
 | **JVM Target** | Java 17 |
 | **Web Layer** | Spring MVC + Thymeleaf templates |
-| **UI Framework** | Bootstrap 5.3.8, Font Awesome 4.7.0, LESS stylesheets |
+| **UI Framework** | Bootstrap 5, Font Awesome 4, LESS stylesheets |
 | **Persistence** | Spring Data JPA + Hibernate |
 | **Databases** | H2 (in-memory, default) and MySQL (optional) |
 | **Caching** | JCache (JSR-107) API with Spring `@EnableCaching` |
 | **Validation** | Jakarta Bean Validation (Hibernate Validator) |
-| **Testing** | JUnit 5, Mockito, AssertJ, Spring Boot Test (WebMvcTest, DataJpaTest) |
+| **Testing** | JUnit 5, MockK (SpringMockK), AssertJ, Spring Boot Test (WebMvcTest, DataJpaTest, RestTestClient) |
 | **Load Testing** | Apache JMeter (`petclinic_test_plan.jmx`) |
 | **Containerization** | Docker (Dockerfile + Google Jib plugin) |
 | **Dev Tools** | Spring Boot DevTools (development-only) |
@@ -276,7 +276,7 @@ management.endpoints.web.exposure.include=*  # All actuator endpoints
 
 | Category | Framework | Location |
 |---|---|---|
-| **Integration Tests** | `@SpringBootTest` + JUnit 5 | `PetclinicIntegrationTests.kt` |
+| **Integration Tests** | `@SpringBootTest` + `RestTestClient` + JUnit 5 | `PetclinicIntegrationTests.kt` |
 | **Controller tests** | `@WebMvcTest` + MockMvc | `*ControllerTest.kt` files |
 | **Repository tests** | `@DataJpaTest` | `*RepositoryTest.kt` files |
 | **Unit tests** | JUnit 5 + AssertJ | `VetTest.kt`, `PetTypeFormatterTest.kt`, `ValidatorTests.kt` |
