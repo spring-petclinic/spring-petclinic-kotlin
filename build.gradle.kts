@@ -1,7 +1,7 @@
 description = "Kotlin version of the Spring Petclinic application"
 group = "org.springframework.samples"
 // Align with Spring Version
-version = "4.0.2"
+version = "4.2.0"
 
 plugins {
     val kotlinVersion = "2.4.21"
@@ -37,6 +37,10 @@ allOpen {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+tasks.named<org.springframework.boot.gradle.tasks.bundling.BootBuildImage>("bootBuildImage") {
+    environment.put("BP_SPRING_CLOUD_BINDINGS_DISABLED", "true")
 }
 
 ktlint {
@@ -93,7 +97,6 @@ dependencies {
     }
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-    testImplementation("org.springframework.boot:spring-boot-starter-webflux")
     testImplementation("com.ninja-squad:springmockk:$springmockkVersion")
 
     runtimeOnly("com.h2database:h2")
