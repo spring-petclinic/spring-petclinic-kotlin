@@ -80,6 +80,22 @@ class OwnerControllerTest(
     }
 
     @Test
+    fun testProcessCreationFormIgnoresDisallowedFields() {
+        mockMvc.post("/owners/new") {
+            param("id", "99")
+            param("firstName", "Joe")
+            param("lastName", "Bloggs")
+            param("address", "123 Caramel Street")
+            param("city", "London")
+            param("telephone", "01316761638")
+        }.andExpect {
+            status { is3xxRedirection() }
+        }
+
+        verify { owners.save(match { it.id == null && it.firstName == "Joe" }) }
+    }
+
+    @Test
     fun testProcessCreationFormHasErrors() {
         mockMvc.post("/owners/new") {
             param("firstName", "Joe")
