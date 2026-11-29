@@ -3,6 +3,8 @@ package org.springframework.samples.petclinic.owner
 import com.ninjasquad.springmockk.MockkBean
 import io.mockk.every
 import io.mockk.justRun
+import io.mockk.verify
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
@@ -74,6 +76,31 @@ class PetControllerTest(
             status { is3xxRedirection() }
             view { name("redirect:/owners/{ownerId}") }
         }
+    }
+
+    @Test
+    fun testProcessCreationFormDoesNotBindOwnerFields() {
+        val owner = Owner().apply {
+            id = TEST_OWNER_ID
+            firstName = "George"
+            address = "110 W. Liberty St."
+        }
+        every { owners.findById(TEST_OWNER_ID) } returns owner
+
+        mockMvc.post("/owners/{ownerId}/pets/new", TEST_OWNER_ID) {
+            param("firstName", "Modified")
+            param("address", "Modified Address")
+            param("name", "Betty")
+            param("type", "hamster")
+            param("birthDate", "2015-02-12")
+        }.andExpect {
+            status { is3xxRedirection() }
+            view { name("redirect:/owners/{ownerId}") }
+        }
+
+        assertThat(owner.firstName).isEqualTo("George")
+        assertThat(owner.address).isEqualTo("110 W. Liberty St.")
+        verify { pets.save(match { it.name == "Betty" && it.owner === owner }) }
     }
 
     @Test

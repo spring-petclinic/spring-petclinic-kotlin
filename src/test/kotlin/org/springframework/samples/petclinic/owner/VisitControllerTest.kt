@@ -3,6 +3,7 @@ package org.springframework.samples.petclinic.owner
 import com.ninjasquad.springmockk.MockkBean
 import io.mockk.every
 import io.mockk.justRun
+import io.mockk.verify
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
@@ -55,6 +56,26 @@ class VisitControllerTest(
         }.andExpect {
             status { is3xxRedirection() }
             view { name("redirect:/owners/{ownerId}") }
+        }
+    }
+
+    @Test
+    fun testProcessNewVisitFormIgnoresDisallowedFields() {
+        every { pets.findById(TEST_PET_ID) } returns Pet().apply { id = TEST_PET_ID }
+
+        mockMvc.post("/owners/*/pets/{petId}/visits/new", TEST_PET_ID) {
+            param("id", "99")
+            param("petId", "999")
+            param("description", "Visit Description")
+        }.andExpect {
+            status { is3xxRedirection() }
+            view { name("redirect:/owners/{ownerId}") }
+        }
+
+        verify {
+            visits.save(
+                match { it.id == null && it.petId == TEST_PET_ID && it.description == "Visit Description" },
+            )
         }
     }
 

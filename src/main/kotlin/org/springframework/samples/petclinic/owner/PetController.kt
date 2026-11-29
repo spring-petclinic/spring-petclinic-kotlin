@@ -51,12 +51,13 @@ class PetController(private val pets: PetRepository, private val owners: OwnerRe
 
     @InitBinder("owner")
     fun initOwnerBinder(dataBinder: WebDataBinder) {
-        dataBinder.setAllowedFields("firstName", "lastName", "address", "city", "telephone")
+        dataBinder.isDeclarativeBinding = true
     }
 
     @InitBinder("pet")
     fun initPetBinder(dataBinder: WebDataBinder) {
         dataBinder.validator = PetValidator()
+        dataBinder.setAllowedFields("id", "name", "birthDate", "type")
     }
 
     @GetMapping("/pets/new")
