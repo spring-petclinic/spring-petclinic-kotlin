@@ -18,12 +18,12 @@ This project is maintained under the [spring-petclinic](https://github.com/sprin
 
 | Category | Technology |
 |---|---|
-| **Language** | Kotlin 2.4.21 |
-| **Framework** | Spring Boot 4.2.0 (Spring Framework 7.1) |
+| **Language** | Kotlin 2 |
+| **Framework** | Spring Boot 4 (Spring Framework 7) |
 | **Build Tool** | Gradle 9+ with Kotlin DSL (`build.gradle.kts`) |
 | **JVM Target** | Java 17 |
 | **Web Layer** | Spring MVC + Thymeleaf templates |
-| **UI Framework** | Bootstrap 5.3.9, Font Awesome 4.7.0, LESS stylesheets |
+| **UI Framework** | Bootstrap 5, Font Awesome 4, LESS stylesheets |
 | **Persistence** | Spring Data JPA + Hibernate |
 | **Databases** | H2 (in-memory, default) and MySQL (optional) |
 | **Caching** | JCache (JSR-107) API with Spring `@EnableCaching` |
